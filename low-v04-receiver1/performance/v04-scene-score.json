@@ -1,0 +1,88 @@
+{
+  "bars": 16,
+  "meter": "4/4",
+  "not_automation_file": true,
+  "events": [
+    {
+      "beat": 0,
+      "bar": 1,
+      "scene": "ANCHOR",
+      "macro_0_to_6": [
+        0,
+        52,
+        24,
+        0,
+        8,
+        0,
+        0
+      ],
+      "out": "retain manually calibrated value",
+      "transition": "instant scene recall behavior NOT_RUN; no smoothing promise"
+    },
+    {
+      "beat": 16,
+      "bar": 5,
+      "scene": "TALK",
+      "macro_0_to_6": [
+        54,
+        78,
+        46,
+        24,
+        26,
+        8,
+        12
+      ],
+      "out": "retain manually calibrated value",
+      "transition": "instant scene recall behavior NOT_RUN; no smoothing promise"
+    },
+    {
+      "beat": 32,
+      "bar": 9,
+      "scene": "ANSWER",
+      "macro_0_to_6": [
+        32,
+        58,
+        30,
+        10,
+        38,
+        46,
+        34
+      ],
+      "out": "retain manually calibrated value",
+      "transition": "instant scene recall behavior NOT_RUN; no smoothing promise"
+    },
+    {
+      "beat": 48,
+      "bar": 13,
+      "scene": "ANCHOR",
+      "macro_0_to_6": [
+        0,
+        52,
+        24,
+        0,
+        8,
+        0,
+        0
+      ],
+      "out": "retain manually calibrated value",
+      "transition": "instant scene recall behavior NOT_RUN; no smoothing promise"
+    },
+    {
+      "beat": 64,
+      "bar": 17,
+      "scene": "END",
+      "macro_0_to_6": [
+        0,
+        52,
+        24,
+        0,
+        8,
+        0,
+        0
+      ],
+      "out": "retain manually calibrated value",
+      "transition": "instant scene recall behavior NOT_RUN; no smoothing promise"
+    }
+  ],
+  "tail": "Continue printing after beat64 until measured decay/noise floor; record actual capture duration."
+}

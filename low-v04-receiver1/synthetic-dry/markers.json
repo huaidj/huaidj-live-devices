@@ -1,0 +1,54 @@
+{
+  "kind": "SYNTHETIC_DRY_INPUT_NOT_WET_TAKE",
+  "sample_rate": 48000,
+  "channels": 2,
+  "bits": 24,
+  "amplitude": 0.05,
+  "peak_dbfs_approx": -26.020599913279625,
+  "sections": [
+    {
+      "label": "L_EQUALS_R",
+      "start_frame": 0,
+      "frames": 96000,
+      "start_seconds": 0.0,
+      "duration_seconds": 2
+    },
+    {
+      "label": "LEFT_ONLY",
+      "start_frame": 96000,
+      "frames": 96000,
+      "start_seconds": 2.0,
+      "duration_seconds": 2
+    },
+    {
+      "label": "RIGHT_ONLY",
+      "start_frame": 192000,
+      "frames": 96000,
+      "start_seconds": 4.0,
+      "duration_seconds": 2
+    },
+    {
+      "label": "L_MINUS_R",
+      "start_frame": 288000,
+      "frames": 96000,
+      "start_seconds": 6.0,
+      "duration_seconds": 2
+    },
+    {
+      "label": "LOG_SWEEP_40_4000",
+      "start_frame": 384000,
+      "frames": 192000,
+      "start_seconds": 8.0,
+      "duration_seconds": 4
+    },
+    {
+      "label": "IMPULSE_THEN_SILENCE",
+      "start_frame": 576000,
+      "frames": 96000,
+      "start_seconds": 12.0,
+      "duration_seconds": 2
+    }
+  ],
+  "generated_from_user_music": false,
+  "heard": false
+}

@@ -1,0 +1,269 @@
+{
+  "macros": [
+    {
+      "index": 0,
+      "name": "01 Pressure",
+      "saved_value": "0",
+      "serialized_default": "0",
+      "exclude_random": "true",
+      "exclude_snapshots": "false",
+      "annotation": "目的：增加 BODY 塑形；同时提高 Roar 输入与 Shaper，反向降低输出补偿，非等响保证。宏位置0–127，物理单位/曲线待Live核验。低电平开始；回ANCHOR或0，保留尾音。 / Shape BODY: linked Roar input, shaper and inverse output compensation; loudness is unverified. Macro 0–127; physical units/curve require Live. Start quietly; restore ANCHOR or 0; tails may remain."
+    },
+    {
+      "index": 1,
+      "name": "02 Mouth",
+      "saved_value": "59.030415",
+      "serialized_default": "59.030415",
+      "exclude_random": "false",
+      "exclude_snapshots": "false",
+      "annotation": "目的：改变 BODY 口型；联动 Filter Frequency 与 Envelope Amount，不含共振。宏0–127；raw端点不等于已测Hz或线性曲线。低电平扫动；回ANCHOR或保存值59.030415。 / Move BODY filter frequency and envelope amount; resonance belongs to Bite. Macro 0–127; raw endpoints are not measured Hz or a linear curve. Sweep quietly; restore ANCHOR or saved 59.030415."
+    },
+    {
+      "index": 2,
+      "name": "03 Bite",
+      "saved_value": "38.1",
+      "serialized_default": "38.1",
+      "exclude_random": "false",
+      "exclude_snapshots": "false",
+      "annotation": "目的：增加 BODY 边缘；联动 Filter Resonance/Drive，可能出现尖峰。宏0–127，单位/曲线待Live核验。先低电平；异常立即停输入并衰减监听，恢复ANCHOR或保存值38.1。 / Link BODY filter resonance and drive; peaks are possible. Macro 0–127; units/curve unverified. Start quietly; stop input and attenuate monitoring if abnormal; restore ANCHOR or saved 38.1."
+    },
+    {
+      "index": 3,
+      "name": "04 Buzz",
+      "saved_value": "0",
+      "serialized_default": "0",
+      "exclude_random": "true",
+      "exclude_snapshots": "false",
+      "annotation": "目的：短促环调纹理；联动载波、包络与混合，仅在BODY支路。宏0–127；raw不是已测Hz或百分比。可能改变音高重心；回0降低混合，不承诺无点击。 / Add short ring-modulated texture on BODY; linked carrier, envelope and mix. Macro 0–127; raw is not measured Hz or percent. Pitch focus may change; return to 0 to reduce mix; click-free behavior is untested."
+    },
+    {
+      "index": 4,
+      "name": "05 Pulse",
+      "saved_value": "19.05",
+      "serialized_default": "19.05",
+      "exclude_random": "true",
+      "exclude_snapshots": "false",
+      "annotation": "目的：BODY周期变化；联动深度与左右相位，不写SUB参数但不保证合成低频不变。宏0–127；实际拍值/相位和mono后果待测。回ANCHOR或保存值19.05。 / Link BODY modulation depth and stereo phase. SUB controls stay fixed; summed bass is unverified. Macro 0–127; timing, phase and mono behavior need Live. Restore ANCHOR or saved 19.05."
+    },
+    {
+      "index": 5,
+      "name": "06 Ghost",
+      "saved_value": "0",
+      "serialized_default": "0",
+      "exclude_random": "true",
+      "exclude_snapshots": "false",
+      "annotation": "目的：控制并联GHOST回应；联动入口滤波与返回Gain。GHOST与BODY同源并联，不是BODY发送。宏0–127，实际单位/曲线待核；回0只降返回，不清回声缓存。 / Control the parallel GHOST input filter and return gain. GHOST shares the input with BODY; it is not a BODY send. Macro 0–127; units/curve unverified. Return to 0 lowers return; echo memory is not cleared."
+    },
+    {
+      "index": 6,
+      "name": "07 Trail",
+      "saved_value": "0",
+      "serialized_default": "0",
+      "exclude_random": "true",
+      "exclude_snapshots": "false",
+      "annotation": "目的：联动Echo反馈、内部低通与Wobble，不是单独尾长。宏0–127；反馈raw 0.15→0.42，非安全证明。Ducking触发/尾音待测；异常停输入并衰减监听，回0仍可能有尾音。 / Link Echo feedback, internal low-pass and wobble, not tail time alone. Macro 0–127; feedback raw 0.15→0.42 does not prove stability. Ducking/tails need Live. Stop input and attenuate if abnormal; tails can remain at 0."
+    },
+    {
+      "index": 7,
+      "name": "08 Out",
+      "saved_value": "63.5",
+      "serialized_default": "63.5",
+      "exclude_random": "true",
+      "exclude_snapshots": "true",
+      "annotation": "目的：仅校准OUT_TRIM Gain；BassMonoFrequency固定140 raw，已无宏映射。宏0–127；Gain raw 0.251188643151→1，单位/曲线待核。排除Random与场景；场景召回保留当前Out。恢复前先记录值；保存默认63.5，不用它代替独立等响补偿。 / Adjust OUT_TRIM gain only; BassMonoFrequency is fixed at raw 140 and unmapped. Macro 0–127; gain raw 0.251188643151→1; units/curve need Live. Excluded from random/snapshots; recall preserves current Out. Record before restoring saved 63.5; use separate loudness compensation."
+    },
+    {
+      "index": 8,
+      "name": "",
+      "saved_value": "0",
+      "serialized_default": "-1",
+      "exclude_random": "true",
+      "exclude_snapshots": "true",
+      "annotation": ""
+    },
+    {
+      "index": 9,
+      "name": "",
+      "saved_value": "0",
+      "serialized_default": "-1",
+      "exclude_random": "true",
+      "exclude_snapshots": "true",
+      "annotation": ""
+    },
+    {
+      "index": 10,
+      "name": "",
+      "saved_value": "0",
+      "serialized_default": "-1",
+      "exclude_random": "true",
+      "exclude_snapshots": "true",
+      "annotation": ""
+    },
+    {
+      "index": 11,
+      "name": "",
+      "saved_value": "0",
+      "serialized_default": "-1",
+      "exclude_random": "true",
+      "exclude_snapshots": "true",
+      "annotation": ""
+    },
+    {
+      "index": 12,
+      "name": "",
+      "saved_value": "0",
+      "serialized_default": "-1",
+      "exclude_random": "true",
+      "exclude_snapshots": "true",
+      "annotation": ""
+    },
+    {
+      "index": 13,
+      "name": "",
+      "saved_value": "0",
+      "serialized_default": "-1",
+      "exclude_random": "true",
+      "exclude_snapshots": "true",
+      "annotation": ""
+    },
+    {
+      "index": 14,
+      "name": "",
+      "saved_value": "0",
+      "serialized_default": "-1",
+      "exclude_random": "true",
+      "exclude_snapshots": "true",
+      "annotation": ""
+    },
+    {
+      "index": 15,
+      "name": "",
+      "saved_value": "0",
+      "serialized_default": "-1",
+      "exclude_random": "true",
+      "exclude_snapshots": "true",
+      "annotation": ""
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "ANCHOR",
+      "values": [
+        "0",
+        "52",
+        "24",
+        "0",
+        "8",
+        "0",
+        "0",
+        "63.5",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "has_value": [
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false"
+      ]
+    },
+    {
+      "name": "TALK",
+      "values": [
+        "54",
+        "78",
+        "46",
+        "24",
+        "26",
+        "8",
+        "12",
+        "63.5",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "has_value": [
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false"
+      ]
+    },
+    {
+      "name": "ANSWER",
+      "values": [
+        "32",
+        "58",
+        "30",
+        "10",
+        "38",
+        "46",
+        "34",
+        "63.5",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "has_value": [
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "true",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false"
+      ]
+    }
+  ],
+  "curve": "Native macro positions and endpoint serialization only; physical interpolation NOT_RUN. No custom curve is implemented.",
+  "state_limit": "Snapshots store macro positions, not audio history; no tail clear, smoothing or bar quantization is promised."
+}

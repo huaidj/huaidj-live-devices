@@ -1,0 +1,359 @@
+{
+  "Schema": "huaidj-live-device-source-preview/v1",
+  "Launches": "None",
+  "Products": [
+    {
+      "Folder": "loopweaver-map15",
+      "Candidate": "LoopWeaver 0.5.0 Map15",
+      "OfflineTestsPass": 23,
+      "HostAcceptance": "OPEN"
+    },
+    {
+      "Folder": "loopweaver-recovery05-r2",
+      "Candidate": "LoopWeaver Recovery05 R2",
+      "OfflineTestsPass": 17,
+      "HostAcceptance": "HISTORICAL_READ_PREVIEW_PASS_BUILD_UNKNOWN"
+    },
+    {
+      "Folder": "tidal-motion-v03",
+      "Candidate": "Tidal Motion v0.3",
+      "OfflineTestsPass": 96,
+      "FrozenHashesMatched": 13,
+      "HostAcceptance": "NOT_RUN"
+    },
+    {
+      "Folder": "groove-context-observer04",
+      "Candidate": "HuaiDJ Groove Native Context 04 observer",
+      "OfflineTestsPass": 10,
+      "HostAcceptance": "NOT_RUN"
+    },
+    {
+      "Folder": "low-v04-receiver1",
+      "Candidate": "LOW v0.4 Receiver 1 Stereo A Help1 design",
+      "StaticRecipe": "PASS",
+      "HostAcceptance": "NOT_RUN"
+    }
+  ],
+  "Files": [
+    {
+      "Path": "groove-context-observer04/LICENSE.txt",
+      "Sha256": "dd08904bb373db204755e51486cbce773781b17f7dccc2c3b5a6247282ea5ade",
+      "Bytes": 1077
+    },
+    {
+      "Path": "groove-context-observer04/README.md",
+      "Sha256": "9459ee5fb61c0102b08ba476baaf3ce684df07d2f8892598e146bdd99c879adc",
+      "Bytes": 1473
+    },
+    {
+      "Path": "groove-context-observer04/src/miditool-observer-v8.js",
+      "Sha256": "6d2922e7f7d5013b64dcfd37e2fcb7345ce32319174fa50a044f9ac76de15bb9",
+      "Bytes": 4123
+    },
+    {
+      "Path": "groove-context-observer04/test/probe.test.cjs",
+      "Sha256": "af9d376d8305f5924d5290f2ef64189957668b8b074c20b4f3333fd8f15a83e1",
+      "Bytes": 5385
+    },
+    {
+      "Path": "loopweaver-map15/LICENSE.txt",
+      "Sha256": "4fd4718c88afc76448a9765b9d72ad510b7db1cb2bd73cb311553b8fb1391aa7",
+      "Bytes": 1401
+    },
+    {
+      "Path": "loopweaver-map15/README.md",
+      "Sha256": "99b0f9c0e771b807585af598ad4971cf75e1f7ddae3e19f087e457edbd96639b",
+      "Bytes": 1936
+    },
+    {
+      "Path": "loopweaver-map15/src/audio-analysis.js",
+      "Sha256": "68c42fe04737c5ac68089d2ac996f18dc4838f15813e74d673e172bb104c64fd",
+      "Bytes": 3433
+    },
+    {
+      "Path": "loopweaver-map15/src/core.js",
+      "Sha256": "a6fc4280950f035e5dc6e644a66d28312141c9f508e43ac62d69ca21804393db",
+      "Bytes": 134031
+    },
+    {
+      "Path": "loopweaver-map15/src/live.js",
+      "Sha256": "c9cf5dd25ef5eff53712e6dd391049a0a7ec2b6b3f8a5a7efeba8de6fd9c0bf7",
+      "Bytes": 167692
+    },
+    {
+      "Path": "loopweaver-map15/src/panel.js",
+      "Sha256": "54c4397c26b12b1acc14fdebdf6ac9a742fca7a520f0f0e20cb07b072f12c160",
+      "Bytes": 136820
+    },
+    {
+      "Path": "loopweaver-map15/src/reference-client.js",
+      "Sha256": "92d03b1ee59592bd03de133272d66dce5cc081b9255ddddbdc530b9bfe59a757",
+      "Bytes": 31964
+    },
+    {
+      "Path": "loopweaver-map15/src/reference-edit.js",
+      "Sha256": "855f644b40c4984b8071873ee565e92e4cfd4a2d9a7ad874ddceba9f3cdc9604",
+      "Bytes": 12378
+    },
+    {
+      "Path": "loopweaver-map15/src/reference-profile.js",
+      "Sha256": "305c95e8806c19d69134d973498ffee5c8a008205c2858d3a2c94080cb49ab87",
+      "Bytes": 22897
+    },
+    {
+      "Path": "loopweaver-map15/src/transition.js",
+      "Sha256": "e9f635178c99212941e1ca5592be038b307401dbd0a9250628c2fbdc808f684e",
+      "Bytes": 7355
+    },
+    {
+      "Path": "loopweaver-map15/src/workflow.js",
+      "Sha256": "643d4ebbb91d3d6c018bf140038d7aacef666bef5b43f72c5655aed0983332bc",
+      "Bytes": 6927
+    },
+    {
+      "Path": "loopweaver-map15/tests/helpers/live-harness.cjs",
+      "Sha256": "9c3b8dc0dd5bb8d015a7b575abc416a00d5bf45e06b8e53b8fc65b39f16bef44",
+      "Bytes": 13483
+    },
+    {
+      "Path": "loopweaver-map15/tests/reference-activity.test.cjs",
+      "Sha256": "25fbedbe640add4cd5d36f345bf61ffcd011f5807269d0ab11be2a3590820830",
+      "Bytes": 4921
+    },
+    {
+      "Path": "loopweaver-map15/tests/reference-duration-fit.test.cjs",
+      "Sha256": "cb74356d0f82d4c13d2850f7d4e82d6d53b9a073b8ae535e5fe7cef9552c2e74",
+      "Bytes": 2457
+    },
+    {
+      "Path": "loopweaver-map15/tests/workflow.test.cjs",
+      "Sha256": "52381008ac63aef93478df81eef26002673e9bae81f2dcf7c4c559f61171b0ca",
+      "Bytes": 6601
+    },
+    {
+      "Path": "loopweaver-map15/THIRD_PARTY_NOTICES.md",
+      "Sha256": "ad2ea6a6d85eb6657a6702bb86540d836d5b2c1995fb0418f9b19892be2f7e76",
+      "Bytes": 1021
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/duration-lifecycle-helper.cjs",
+      "Sha256": "0be9a43f7a1cb6cf7afd46ece9eab5b9f22d7d95cebbbf183b89cdf72b236d68",
+      "Bytes": 1300
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/harness.cjs",
+      "Sha256": "fe5ee62fceb20b0afc43d5a712bc39dec77e05d28b885c588804f73a6eabc98d",
+      "Bytes": 14485
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/LICENSE.txt",
+      "Sha256": "4fd4718c88afc76448a9765b9d72ad510b7db1cb2bd73cb311553b8fb1391aa7",
+      "Bytes": 1401
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/material-fixtures.cjs",
+      "Sha256": "f4de99cb56f466b8967fd390f735b25b0fbd269c9e48a760e75237030d37fb19",
+      "Bytes": 3018
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/material-lifecycle-helper.cjs",
+      "Sha256": "5aed52dccf985a9ff7c9ef42fc262e2c5f6c8ba8d28936f325556c6b82b8cbf2",
+      "Bytes": 2330
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/README.md",
+      "Sha256": "9248a399421123573a036b10743b7dc5315489cad528b7362e8370653ae563b8",
+      "Bytes": 1510
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/recall-option.tests.cjs",
+      "Sha256": "9573ae6d9a59c631b1090f021fca9fdc79701e0282127f83ee2be35e48799633",
+      "Bytes": 7167
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/reference-helper.cjs",
+      "Sha256": "7655d6214c1c4c7d269377ddf191d6b9f422e06019833e01b28ce3fd295564de",
+      "Bytes": 2337
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/src/audio-analysis.js",
+      "Sha256": "68c42fe04737c5ac68089d2ac996f18dc4838f15813e74d673e172bb104c64fd",
+      "Bytes": 3433
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/src/core.js",
+      "Sha256": "077fe89107beaa6f3e424cf8647e8f65295ccb2208ab027b3d6263b9b8462a95",
+      "Bytes": 202023
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/src/live.js",
+      "Sha256": "2c54496e62f6ec98dfd13fe3cc651f7ca75794da2ca2f133e3e8d21b83d129d1",
+      "Bytes": 212296
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/src/panel.js",
+      "Sha256": "50bd499acf8ae4306a9060c35d63c37751e8223b12035fb40ee149885517720a",
+      "Bytes": 177685
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/src/reference-client.js",
+      "Sha256": "82b162e33bc94f671501537736c9250cc11995a8b269d14c3e6f3a50bd2be45c",
+      "Bytes": 38463
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/src/reference-duration.js",
+      "Sha256": "1a59ac23e3c5e57c445590c283a7e03da968092a8cc696c9baf18a4d06cb1732",
+      "Bytes": 12618
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/src/reference-edit.js",
+      "Sha256": "855f644b40c4984b8071873ee565e92e4cfd4a2d9a7ad874ddceba9f3cdc9604",
+      "Bytes": 12378
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/src/reference-material-runtime.js",
+      "Sha256": "128d07c927f0b5ef4106573da3dfdd255564f8d661d6c27356f462431aa7f580",
+      "Bytes": 7325
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/src/reference-material.js",
+      "Sha256": "f40385bd1c5ff030e4e525832b19bc377d67f5d5f03a95b96d98fd63f45a9087",
+      "Bytes": 16952
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/src/reference-profile.js",
+      "Sha256": "5ec8cce97c3da1a75e1e782f3c728d9b46d4c75895dfaa69c58c1d0755ffb294",
+      "Bytes": 29019
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/src/workflow.js",
+      "Sha256": "37d51924d723ee476f9d85201b0ae7bf82b3f3cb0a6faccb65f41789b46fda6d",
+      "Bytes": 8485
+    },
+    {
+      "Path": "loopweaver-recovery05-r2/THIRD_PARTY_NOTICES.md",
+      "Sha256": "ad2ea6a6d85eb6657a6702bb86540d836d5b2c1995fb0418f9b19892be2f7e76",
+      "Bytes": 1021
+    },
+    {
+      "Path": "low-v04-receiver1/contracts/macro-mappings.json",
+      "Sha256": "1618eee2ea545d898c7f5c7d09946af25f2228c33dda42913b33fb13c957b9c1",
+      "Bytes": 6692
+    },
+    {
+      "Path": "low-v04-receiver1/contracts/macros-scenes.json",
+      "Sha256": "e88d2019968da1ded184248b8d6629e74f5d48069ef4ffac6d8accf39b1c38a8",
+      "Bytes": 8986
+    },
+    {
+      "Path": "low-v04-receiver1/contracts/topology.json",
+      "Sha256": "6f3ebaa0d693bd4c59ec56727b3d7c828b6db860891b41ffa13021e483a9fa32",
+      "Bytes": 3799
+    },
+    {
+      "Path": "low-v04-receiver1/LICENSE.txt",
+      "Sha256": "dd08904bb373db204755e51486cbce773781b17f7dccc2c3b5a6247282ea5ade",
+      "Bytes": 1077
+    },
+    {
+      "Path": "low-v04-receiver1/performance/v04-scene-score.json",
+      "Sha256": "fb4e2978c1d1641e7277bb7f2abaccb274d1b2ac3ee0a65d07adc59c9cbc0125",
+      "Bytes": 1857
+    },
+    {
+      "Path": "low-v04-receiver1/README.md",
+      "Sha256": "247875514ba70cc6a85eb7c6bbaacc056d5af8ba6368e6eeca25eec450abb57c",
+      "Bytes": 1453
+    },
+    {
+      "Path": "low-v04-receiver1/synthetic-dry/markers.json",
+      "Sha256": "336c4e7b1bb62fb39a7e06ffa6a0b515646532dd7dfb3ed4461fb9d240c5e1e7",
+      "Bytes": 1209
+    },
+    {
+      "Path": "low-v04-receiver1/validate_recipe.py",
+      "Sha256": "c6a9fc514b14591a231dc848998a41457d26f8758d6de92d2f7d061ebc315efb",
+      "Bytes": 3433
+    },
+    {
+      "Path": "README.md",
+      "Sha256": "73782e41b2cac05e08655d167ebfbdbe53413514fab3f26a74b2203a8bd26b1d",
+      "Bytes": 1044
+    },
+    {
+      "Path": "tidal-motion-v03/devices/binding_guard.js",
+      "Sha256": "588b848b66389e319bf47e1e1189ed376e4175ff4075d3813dc200709ce89331",
+      "Bytes": 15581
+    },
+    {
+      "Path": "tidal-motion-v03/devices/family_motion_core.js",
+      "Sha256": "15a730e3b1fa795fcd9da83ca14cfe55983cea600327a2a33dc3857d13f29593",
+      "Bytes": 40724
+    },
+    {
+      "Path": "tidal-motion-v03/devices/max_motion_host.js",
+      "Sha256": "f0fba4ec3e015028ae82a091969c26d038467fd65635ba3ccf122dbcadd2a077",
+      "Bytes": 39848
+    },
+    {
+      "Path": "tidal-motion-v03/devices/tidal_motion_core.js",
+      "Sha256": "7504dd8b1f3ef9cbd424ce1e9d8b349938a2f0ec097e14d585973e4e84ed6330",
+      "Bytes": 22646
+    },
+    {
+      "Path": "tidal-motion-v03/devices/TidalMotion_v03_source_candidate.maxpat",
+      "Sha256": "199c1e41d569d48a91255b4dd4b70508c34db3ecd2ed3b100c2314463fa65803",
+      "Bytes": 47061
+    },
+    {
+      "Path": "tidal-motion-v03/LICENSE.txt",
+      "Sha256": "dd08904bb373db204755e51486cbce773781b17f7dccc2c3b5a6247282ea5ade",
+      "Bytes": 1077
+    },
+    {
+      "Path": "tidal-motion-v03/README.md",
+      "Sha256": "31ba73aa88a526abfdfcf84508fbcd141a633311416f9737e6a5bd8f3324ec9b",
+      "Bytes": 1459
+    },
+    {
+      "Path": "tidal-motion-v03/src/binding_guard.js",
+      "Sha256": "588b848b66389e319bf47e1e1189ed376e4175ff4075d3813dc200709ce89331",
+      "Bytes": 15581
+    },
+    {
+      "Path": "tidal-motion-v03/src/family_motion_core.js",
+      "Sha256": "15a730e3b1fa795fcd9da83ca14cfe55983cea600327a2a33dc3857d13f29593",
+      "Bytes": 40724
+    },
+    {
+      "Path": "tidal-motion-v03/src/max_motion_host.js",
+      "Sha256": "f0fba4ec3e015028ae82a091969c26d038467fd65635ba3ccf122dbcadd2a077",
+      "Bytes": 39848
+    },
+    {
+      "Path": "tidal-motion-v03/src/tidal_motion_core.js",
+      "Sha256": "7504dd8b1f3ef9cbd424ce1e9d8b349938a2f0ec097e14d585973e4e84ed6330",
+      "Bytes": 22646
+    },
+    {
+      "Path": "tidal-motion-v03/tests/binding_guard.test.js",
+      "Sha256": "7ddaae15a304c5a45d652820d1d88b3d8def2050e23e9c42606a3af7c6e10216",
+      "Bytes": 13374
+    },
+    {
+      "Path": "tidal-motion-v03/tests/max_host_tidal.test.js",
+      "Sha256": "813911db56a51763646343ef2b8db84679c38d210757fb86bf7b8260c6e1ce1d",
+      "Bytes": 19744
+    },
+    {
+      "Path": "tidal-motion-v03/tests/tidal_motion_core.test.js",
+      "Sha256": "5bb414589f8cf9524c2e7c74e1c4df3371f988691a47d461b73d2b9dee9c7ab3",
+      "Bytes": 23867
+    },
+    {
+      "Path": "tidal-motion-v03/tests/v03_patch_contract.test.js",
+      "Sha256": "a1cb7da5c3e8dba567da7f6eba3efac4682bcf3ca3e3e1ac74a13f253a7f2118",
+      "Bytes": 2623
+    }
+  ]
+}

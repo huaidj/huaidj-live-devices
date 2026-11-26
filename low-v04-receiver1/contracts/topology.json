@@ -1,0 +1,152 @@
+{
+  "name": "HuaiDJ LOW v0.4 STEREO A HELP1",
+  "type": "AudioEffectGroupDevice",
+  "parallel_branches": [
+    {
+      "name": "MAIN",
+      "device_order": [
+        {
+          "name": "IN_TRIM",
+          "type": "StereoGain"
+        },
+        {
+          "name": "CLEAN_EQ",
+          "type": "Eq8"
+        },
+        {
+          "name": "SPLIT",
+          "type": "AudioEffectGroupDevice",
+          "parallel_branches": [
+            {
+              "name": "SUB",
+              "device_order": [
+                {
+                  "name": "SUB_LP",
+                  "type": "Eq8"
+                },
+                {
+                  "name": "SUB_TRIM",
+                  "type": "StereoGain"
+                }
+              ],
+              "selector_range": {
+                "Min": {
+                  "Value": "0"
+                },
+                "Max": {
+                  "Value": "0"
+                },
+                "CrossfadeMin": {
+                  "Value": "0"
+                },
+                "CrossfadeMax": {
+                  "Value": "0"
+                }
+              }
+            },
+            {
+              "name": "BODY",
+              "device_order": [
+                {
+                  "name": "BODY_HP",
+                  "type": "Eq8"
+                },
+                {
+                  "name": "ROAR_BODY",
+                  "type": "Roar"
+                },
+                {
+                  "name": "BUZZ",
+                  "type": "Shifter"
+                },
+                {
+                  "name": "FILTER_MAIN",
+                  "type": "AutoFilter2"
+                },
+                {
+                  "name": "TREMOLO_MAIN",
+                  "type": "AutoPan2"
+                },
+                {
+                  "name": "BODY_POST_HP",
+                  "type": "Eq8"
+                }
+              ],
+              "selector_range": {
+                "Min": {
+                  "Value": "0"
+                },
+                "Max": {
+                  "Value": "0"
+                },
+                "CrossfadeMin": {
+                  "Value": "0"
+                },
+                "CrossfadeMax": {
+                  "Value": "0"
+                }
+              }
+            },
+            {
+              "name": "GHOST",
+              "device_order": [
+                {
+                  "name": "GHOST_IN_EQ",
+                  "type": "Eq8"
+                },
+                {
+                  "name": "GHOST_ECHO",
+                  "type": "Echo"
+                },
+                {
+                  "name": "GHOST_TAIL_EQ",
+                  "type": "Eq8"
+                },
+                {
+                  "name": "GHOST_RETURN",
+                  "type": "StereoGain"
+                }
+              ],
+              "selector_range": {
+                "Min": {
+                  "Value": "0"
+                },
+                "Max": {
+                  "Value": "0"
+                },
+                "CrossfadeMin": {
+                  "Value": "0"
+                },
+                "CrossfadeMax": {
+                  "Value": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "OUT_TRIM",
+          "type": "StereoGain"
+        },
+        {
+          "name": "SAFETY",
+          "type": "Limiter"
+        }
+      ],
+      "selector_range": {
+        "Min": {
+          "Value": "0"
+        },
+        "Max": {
+          "Value": "127"
+        },
+        "CrossfadeMin": {
+          "Value": "0"
+        },
+        "CrossfadeMax": {
+          "Value": "127"
+        }
+      }
+    }
+  ]
+}
