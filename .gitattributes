@@ -1,0 +1,5 @@
+# Keep every working-tree byte stable so SOURCE_MANIFEST.json's SHA-256 and
+# byte values match on every platform. This repository intentionally tracks
+# LF, CRLF and mixed-ending text files; automatic EOL conversion would change
+# their bytes and break the manifest. `-text` also leaves binary files intact.
+* -text

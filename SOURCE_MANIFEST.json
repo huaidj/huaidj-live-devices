@@ -389,6 +389,11 @@
       "Path": "tidal-motion-v03/README.zh-CN.md",
       "Sha256": "35d8d91392f1e80833a5ee8b327386c778961e34d8a291f0de411f86beecae21",
       "Bytes": 2091
+    },
+    {
+      "Path": ".gitattributes",
+      "Sha256": "567001a7ecfdecda13eed4e0de1eb86c497d8920f469a250954a5b4b0ea373ff",
+      "Bytes": 317
     }
   ]
 }
