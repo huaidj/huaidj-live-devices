@@ -72,3 +72,29 @@ test('changing shared duration invalidates cached alternative structures',()=>{
  const bars=h.last().plan.totalBars;h.command('variant','A');assert.equal(h.last().error,'');
  assert.equal(h.last().options.minutes,5);assert.equal(h.last().plan.totalBars,bars);assert.ok(h.last().plan.actualMinutes>4.8);
 });
+
+test('an audio loop boundary edit after preview prevents every destination write',()=>{
+ const h=harness();h.ready();
+ const original=h.data.get(101);
+ original.loop_end-=0.25;
+ h.command('checkpreview');
+ assert.equal(h.last().previewStale,true);
+ h.command('build');h.flush();
+ assert.match(h.last().error,/Preview outdated/);
+ assert.equal(h.calls.length,0);
+ assert.equal(h.propertySets.length,0);
+ assert.deepEqual(h.data.get(20).clips,[101]);
+});
+
+test('moving an audio warp marker after preview cannot silently authorize a build',()=>{
+ const h=harness();h.ready();
+ const audio=h.data.get(101);
+ audio.warp_markers=[{beat_time:0,sample_time:0.125}];
+ h.command('checkpreview');
+ assert.equal(h.last().previewStale,true);
+ h.command('build');h.flush();
+ assert.match(h.last().error,/Preview outdated/);
+ assert.equal(h.calls.length,0);
+ assert.equal(h.propertySets.length,0);
+ assert.deepEqual(h.data.get(20).clips,[101]);
+});
