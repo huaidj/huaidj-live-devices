@@ -83,7 +83,7 @@ function protectedReferenceIds() { var result=options.referenceTrackId?[options.
 function referenceInputMeta(role){return role==="reference"?referenceInputMetadata.reference:referenceInputMetadata.stems[role];}
 function referenceInputTrack(role){return role==="reference"?options.referenceTrackId:referenceStemInputs[role].trackId;}
 function referenceInputRecord(role){return role==="reference"?referenceRecord:referenceStemInputs[role].record;}
-function referenceInputClip(role){return role==="reference"?referenceClipId:referenceStemInputs[role].clipId;}
+function referenceInputClip(role){return referenceClipId;}
 function referenceUnresolved(){var result=[];["reference"].concat(referenceStemLabels).forEach(function(role){var meta=referenceInputMeta(role),record=referenceInputRecord(role),reason=referenceInputErrors[role]||"";if(!reason&&meta&&!referenceInputTrack(role)){reason="Click Read to restore this reference input by a unique complete match.";}if(!reason&&role!=="reference"&&referenceInputTrack(role)&&!referenceInputClip(role)){reason="Choose one Arrangement audio clip for this stem.";}if(reason){result.push({role:role,name:record?record.name:meta?meta.trackName:role,reason:reason});}});if(!referenceMainCleared&&!referenceInputMetadata.reference&&!options.referenceTrackId&&customStructure&&(restoredStructure||sections).some(function(s){return s.type==="REFERENCE";})){result.push({role:"reference",name:"Reference",reason:"Select the reference audio track before using a saved reference arrangement."});}return result;}
 function referenceNeedsSelection() { return referenceUnresolved().length>0; }
 function assertMaterialTrack(id,cleanup) {
