@@ -1,0 +1,26 @@
+name: LoopWeaver Map15 offline baseline
+on:
+  push:
+    branches: [ci/loopweaver-map15-baseline]
+  pull_request:
+    paths: ['loopweaver-map15/**', '.github/workflows/loopweaver-map15.yml']
+permissions:
+  contents: read
+jobs:
+  offline-map15:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, macos-15, ubuntu-24.04]
+    defaults:
+      run:
+        working-directory: loopweaver-map15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/reference-duration-fit.test.cjs tests/reference-activity.test.cjs tests/workflow.test.cjs
