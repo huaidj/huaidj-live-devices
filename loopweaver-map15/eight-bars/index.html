@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'">
+<title>LoopWeaver · 八小节编排</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:28px;max-width:1180px;background:#101816;color:#f4f4e9;font:15px/1.6 system-ui,sans-serif}
+header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;border-bottom:1px solid #40534b;padding-bottom:16px}
+header strong{font-size:21px}small,summary,#status{color:#b3c5bc}h1{font-size:clamp(25px,4vw,41px);letter-spacing:-.04em;margin:26px 0 8px}h2{font-size:20px;margin:0}
+button,select{font:inherit;background:#24342f;border:1px solid #40534b;padding:9px 16px;border-radius:6px;color:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#9de8ba}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffca75}
+button[aria-pressed=true],#generate{background:#a5efc4;color:#10271d}button:disabled{opacity:.46;cursor:default}
+details{margin:14px 0}summary{cursor:pointer}textarea{width:100%;background:#192723;color:#cbebd8;padding:12px;margin-top:8px;border:1px solid #40534b}
+#status{min-height:28px}#undo{margin-left:auto}article{margin-top:20px;background:#182522;padding:18px;border-radius:10px}
+.scroll{overflow-x:auto;margin:10px 0}table{border-spacing:5px;width:100%;font-size:13px;white-space:nowrap}th,td{text-align:center;padding:6px 10px}
+th:first-child{text-align:left}th{font-weight:500;color:#cedbd3}td{background:#263531;border-radius:4px;color:#85998e}td.on{background:#72c7a6;color:#12241d;font-weight:600}
+td.on:has(select){padding:2px}
+td.on select{background:#72c7a6;color:#10271d;border-color:#49896e;max-width:14em;margin:0}
+td.e{color:#ffcf86;background:transparent;vertical-align:bottom}i{display:block;background:#eeb968;border-radius:3px 3px 0 0;margin-top:4px}
+#changes{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin:12px 0}
+#changes div{background:#22332d;padding:10px;border-radius:6px;overflow-wrap:anywhere}#changes b{display:block;color:#e0eee8;font-weight:500}
+article select{font-size:13px;padding:4px;margin:3px}footer{font-size:13px;color:#99aca4;margin-top:24px}p{margin:8px 0 16px}
+@media(max-width:630px){body{padding:14px}button,select{padding:8px 11px}article{padding:10px}#undo{margin-left:0}}
+</style>
+<header><strong>🌾 LoopWeaver</strong><small>离线草稿　/　未连接 Live</small></header>
+<h1>从八小节展开整曲</h1>
+<p>只引用原片段或整段留白。三个方案可以来回比较，不生成音符。</p>
+<div class="row"><label for="meter">合成示例</label><select id="meter"><option>4/4</option><option>3/4</option><option>6/8</option><option>7/8</option></select>
+<select aria-label="场景示例" id="scenes"><option value="1">单 Scene</option><option value="2">双 Scene</option></select><button id="generate">读取结构</button><button id="clear">清空草稿</button></div>
+<details><summary>查看或替换八小节结构数据</summary>
+<small>仅填代号和结构数字。activity 是每小节 0–1 的活动量。切换示例会替换这里的内容。</small>
+<textarea aria-label="八小节结构 JSON" id="input" spellcheck="false" rows="10" maxlength="32768"></textarea></details>
+<p id="status" role="status" aria-live="polite"></p>
+<nav id="options" aria-label="比较方案"></nav>
+<article hidden id="draft"><h2 id="heading"></h2>
+<small id="hint"></small>
+<div class="scroll" tabindex="0" aria-label="轨道与段落"><table id="grid"></table></div>
+<small>结构能量 = 参与轨活动量 ÷ 全部轨活动量。参与轨按所选素材计算，留白轨以场景 1 为参照。数值不代表实际响度。</small>
+<h3>段落长度与过渡</h3><small>＋ 进入　− 退出　·　均发生在段落首拍</small><div id="changes"></div>
+</article>
+<footer>所有操作仅在当前页面内生效。编辑输入会清除旧预览和撤销历史。没有播放、保存或写入工程的功能。</footer>
+<script src="plan.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), session=EightBars.session();
+function el(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function clearView(msg){
+ $('options').replaceChildren();$('draft').hidden=true;
+ for(const id of ['heading','grid','changes'])$(id).replaceChildren();
+ $('status').textContent=msg;
+}
+function invalidate(){session.invalidate();clearView('草稿已清空，请重新生成。')}
+function sample(){
+ $('input').value=JSON.stringify(Array.from({length:Number($('scenes').value)},(_,i)=>{
+  const s=EightBars.sample(...$('meter').value.split('/').map(Number));
+  if(i)s.tracks.forEach(t=>{t.clip='B'+t.clip;t.activity=t.activity.map(v=>t.role==='主题'?1:v/2)});
+  return s;
+ }),null,2);
+ invalidate();$('status').textContent='八小节 · 五条示例轨 · '+$('meter').value+'　请读取后选结构，可逐段调整长度。';
+}
+function render(r,focus){
+ clearView(r.message||'');
+ if(r.phase!=='ready')return;
+ const data=JSON.parse($('input').value),scenes=Array.isArray(data)?data:[data],s=scenes[0];
+ $('status').textContent=r.rejected?r.message:s.set+' / '+s.revision+'　'+s.numerator+'/'+s.denominator+'　'+s.tracks.length+' 轨　·　'+(r.selected===null?'选择一个方案查看结构':'仅预览，原片段不变');
+ function button(label,index){
+  const b=el($('options'),'button',label);
+  b.onclick=()=>render(session.choose($('input').value,r.epoch,index),index);
+  if(index==='undo'){b.id='undo';b.disabled=!r.canUndo}
+  else b.setAttribute('aria-pressed',String(index===r.selected));
+  if(index===focus&&!b.disabled)b.focus();
+ }
+ r.options.forEach((o,i)=>button(o.name+' · '+o.bars+' 小节',i));button('撤销选择','undo');
+ if(r.selected===null)return;
+ const o=r.options[r.selected];$('draft').hidden=false;
+ $('heading').textContent=o.name+'　'+o.bars+' 小节';
+ $('hint').textContent='每列一段 · 轨道名旁可改角色 · 灰色留白'+
+   (r.sceneCount>1?' · 在绿色格里换场景，只替换这一格的素材。':' · 绿色复用原片段。');
+ function row(title){const tr=el($('grid'),'tr','');el(tr,'th',title);return tr}
+ function picker(parent,items,current,key,at,label,track){
+  const select=el(parent,'select','');select.setAttribute('aria-label',label);
+  items.forEach(([v,l])=>{const opt=el(select,'option',l);opt.value=v;opt.selected=v===current});
+  select.onchange=()=>{
+    const scroll=$('grid').parentElement,offset=scroll.scrollLeft;
+    const value=key==='role'?select.value:Number(select.value);
+    render(session.choose($('input').value,r.epoch,{key,at,value,track}));
+    scroll.scrollLeft=offset;
+    document.querySelector('[aria-label="'+label+'"]')?.focus({preventScroll:true});
+  };
+ }
+ const h=row('小节'),names=row('段落'),energy=row('能量');
+ o.sections.forEach((x,i)=>{
+  el(h,'th',x.firstBar+'–'+x.lastBar);el(names,'th',x.title);
+  const cell=el(energy,'td',x.energy+'%');cell.className='e';el(cell,'i','').style.height=x.energy*.48+'px';
+  const change=el($('changes'),'div','');el(change,'b','第 '+x.firstBar+' 小节 · '+x.title);
+  picker(change,[1,2,3,4].map(k=>[k,k*8+' 小节']),x.repeat,'repeat',i,'第'+(i+1)+'段长度');
+  el(change,'br','');
+  el(change,'small',x.changes.join('  ')||'保持上一段');
+ });
+ s.tracks.forEach((t,j)=>{
+  const tr=row(t.id+' ');picker(tr.firstChild,['支点','铺底','主题'].map(v=>[v,v]),r.roles[j],'role',j,t.id+' 角色');
+  o.sections.forEach((x,i)=>{
+    const e=x.events[j],cell=el(tr,'td','');
+    if(e.kind!=='reuse'){cell.textContent='—';return}
+    cell.className='on';cell.title=e.clip+' / '+e.version+' ['+e.from+', '+e.to+')';
+    if(r.sceneCount===1){cell.textContent=e.clip;return}
+    const choices=scenes.map((source,k)=>[k,'场景 '+(k+1)+' · '+source.tracks[j].clip]);
+    picker(cell,choices,e.scene,'cellScene',i,'第'+(i+1)+'段 '+t.id+' 来源',t.id);
+  });
+ });
+}
+$('scenes').onchange=sample;$('meter').onchange=sample;$('input').oninput=invalidate;$('clear').onclick=invalidate;
+$('generate').onclick=()=>render(session.generate($('input').value));sample();
+</script></html>

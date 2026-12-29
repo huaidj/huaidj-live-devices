@@ -1,0 +1,48 @@
+name: LoopWeaver offline checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'loopweaver-map15/**'
+      - '.github/workflows/loopweaver-eight-bars.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+        working-directory: loopweaver-map15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Check offline entry points without executing page scripts
+        run: |
+          node --check eight-bars/plan.js
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const {Script} = require('node:vm');
+          const html = require('node:fs').readFileSync('eight-bars/index.html', 'utf8');
+          assert.match(html, /default-src 'none';/);
+          assert.match(html, /connect-src 'none';/);
+          const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+          assert.deepEqual(scripts.map(m => m[1].trim()), ['src="plan.js"', '']);
+          new Script(scripts[1][2], {filename: 'eight-bars/index.html'});
+          NODE
+      - name: Run synthetic Map15 and eight-bar regressions
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/loopweaver.tap"
+          node --test --test-reporter=tap tests/*.test.cjs eight-bars/*.test.cjs | tee "$report"
+          test "$(awk '/^# pass / {print $3}' "$report")" -ge 41
+          grep -qx '# skipped 0' "$report"
+          grep -qx '# todo 0' "$report"
