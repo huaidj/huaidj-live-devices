@@ -17,7 +17,8 @@ const EightBars = (() => {
     activity:'每轨需有八个有效活动值，不能整轨静默',
     role:'请明确支点和至少一种其他声部角色',
     stale:'输入或版本已变化，请重新生成',
-    choice:'方案编号无效'
+    missing:'场景轨道不完整，请补齐同轨的八小节素材后再读取',
+    choice:'请检查段落、轨道和场景，只能为已有素材的格子换源'
   };
   const fail = reason => ({phase:'abstain',reason,message:reasons[reason],options:[]});
   const ident = x => typeof x==='string' && /^[A-Za-z0-9_-]{1,32}$/.test(x);
@@ -80,29 +81,39 @@ const EightBars = (() => {
     let epoch=0,encoded=null,scenes,selection,history;
     function invalidate(){epoch++;encoded=null;scenes=[];history=[];selection=null;}
     function reject(reason){invalidate();return fail(reason);}
-    function snapshot(){
-      const plans=scenes.map(s=>plan({...s,tracks:s.tracks.map((t,i)=>({...t,role:selection.roles[i]}))}));
-      const invalid=plans.find(p=>p.phase!=='ready');
-      if(invalid)return reject(invalid.reason);
-      const result=plans[0], selected=selection.index;
+    // Only the base Scene chooses participation. Other Scenes supply references,
+    // never masks. Source indices are private and scoped to this input epoch.
+    function snapshot(draft=selection){
+      const base=scenes[0],selected=draft.index;
+      const result=plan({...base,tracks:base.tracks.map((t,i)=>({...t,role:draft.roles[i]}))});
+      if(result.phase!=='ready')return result;
       if(selected!==null){
         const opt=result.options[selected];
-        let cursor=0,prev=new Set();
-        opt.sections=opt.sections.map((_,i)=>{
-          const scene=selection.sources[i]||0,repeat=selection.repeats[i]||1;
-          const part=plans[scene].options[selected].sections[i];
-          const start=cursor;
+        let cursor=0;
+        opt.sections=opt.sections.map((part,i)=>{
+          const repeat=draft.repeats[i]||1,start=cursor;
           cursor+=8*repeat;
-          const active=new Set(part.events.filter(e=>e.kind==='reuse').map(e=>e.track));
-          const changes=part.events.filter(e=>prev.has(e.track)!==active.has(e.track))
-                .map(e=>(active.has(e.track)?'+':'−')+e.track);
-          if(i&&scene!==(selection.sources[i-1]||0))changes.push('切换 Scene '+(scene+1));
-          prev=active;
-          return {...part,changes,scene,repeat,firstBar:start+1,lastBar:cursor,start:start*result.bar,end:cursor*result.bar};
+          const used=new Set();
+          let active=0,total=0;
+          const events=part.events.map((e,j)=>{
+            const on=e.kind==='reuse',scene=on?(draft.sources[i]?.[j]??0):0;
+            const t=scenes[scene].tracks[j];
+            const weight=t.activity.reduce((a,b)=>a+b,0)/8;
+            total+=weight;
+            if(!on)return e;
+            active+=weight;used.add(scene);
+            return {...e,scene,clip:t.clip,version:t.version,from:t.start,to:t.end};
+          });
+          const scene=used.size===1?used.values().next().value:null;
+          return {...part,events,scene,energy:Math.round(100*active/total),repeat,
+                  firstBar:start+1,lastBar:cursor,start:start*result.bar,end:cursor*result.bar};
         });
         opt.bars=cursor;
       }
-      return {...result,epoch,selected,canUndo:history.length>0,roles:[...selection.roles],sceneCount:scenes.length};
+      return {...result,epoch,selected,canUndo:history.length>0,roles:[...draft.roles],sceneCount:scenes.length};
+    }
+    function refuseEdit(reason){
+      return {...snapshot(),rejected:true,reason,message:reasons[reason]+'。已保留原草稿和撤销记录。'};
     }
     function generate(raw){
       invalidate();
@@ -113,11 +124,11 @@ const EightBars = (() => {
         if(!scenes.length||scenes.length>4)return reject('input');
         const first=scenes[0],seen=new Set();
         for(const s of scenes){
+          if(s!==first&&Array.isArray(s?.tracks)&&s.tracks.length!==first.tracks.length)return reject('missing');
           const checked=plan(s);
           if(checked.phase!=='ready')return reject(checked.reason);
           if(s.set!==first.set||s.revision!==first.revision)return reject('stale');
           if(s.numerator!==first.numerator||s.denominator!==first.denominator)return reject('clock');
-          if(s.tracks.length!==first.tracks.length)return reject('identity');
           for(const [i,t] of s.tracks.entries()){
             if(t.id!==first.tracks[i].id||seen.has(t.clip))return reject('identity');
             if(t.role!==first.tracks[i].role)return reject('role');
@@ -141,15 +152,36 @@ const EightBars = (() => {
         next.index=action;next.sources=[];next.repeats=[];
       }else if(next.index!==null&&action&&int(action.at)&&action.at>=0){
         const {at,key,value}=action;
-        if(key==='role'&&at<next.roles.length&&roles.includes(value))next.roles[at]=value;
-        else if(at<recipes[next.index][1].split(' ').length&&int(value)){
-          if(key==='scene'&&value>=0&&value<scenes.length)next.sources[at]=value;
-          else if(key==='repeat'&&value>=1&&value<=4)next.repeats[at]=value;
-          else return reject('choice');
-        }else return reject('choice');
-      }else return reject('choice');
+        if(key==='role'&&at<next.roles.length&&roles.includes(value)){
+          if(next.roles[at]===value)return snapshot();
+          next.roles[at]=value;
+        }else if(at<recipes[next.index][1].split(' ').length&&int(value)){
+          if((key==='cellScene'||key==='scene')&&value>=0&&value<scenes.length){
+            // The offline UI always sends cellScene with a stable track ID.
+            // Preserve the original explicit section command for existing callers.
+            const whole=key==='scene'&&!Object.hasOwn(action,'track');
+            const current=snapshot(),events=current.options[next.index].sections[at].events;
+            const sources=next.sources[at] ??= [];
+            let matched=false,changed=false;
+            for(const [j,e] of events.entries()){
+              if(e.kind!=='reuse'||(!whole&&e.track!==action.track))continue;
+              if(scenes[value].tracks[j]?.id!==e.track)return refuseEdit('missing');
+              matched=true;
+              if(e.scene!==value){sources[j]=value;changed=true;}
+            }
+            if(!matched)return refuseEdit('choice');
+            if(!changed)return current;
+          }else if(key==='repeat'&&value>=1&&value<=4){
+            if((next.repeats[at]||1)===value)return snapshot();
+            next.repeats[at]=value;
+          }else return refuseEdit('choice');
+        }else return refuseEdit('choice');
+      }else return refuseEdit('choice');
+      // Validate the complete proposal before changing either state or history.
+      const proposed=snapshot(next);
+      if(proposed.phase!=='ready')return refuseEdit(proposed.reason);
       history.push(selection);selection=next;
-      return snapshot();
+      return {...proposed,canUndo:true};
     }
     return {generate,choose,invalidate};
   }
