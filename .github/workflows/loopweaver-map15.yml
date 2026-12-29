@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, macos-15, ubuntu-24.04]
+        os: [windows-2022, macos-15, macos-15-intel, ubuntu-24.04]
     defaults:
       run:
         working-directory: loopweaver-map15
@@ -23,4 +23,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Verify macOS native runner architecture
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          case "${{ matrix.os }}" in
+            macos-15) test "$(node -p process.arch)" = arm64 ;;
+            macos-15-intel) test "$(node -p process.arch)" = x64 ;;
+            *) exit 1 ;;
+          esac
       - run: node --test tests/reference-duration-fit.test.cjs tests/reference-activity.test.cjs tests/workflow.test.cjs tests/authorization-clock.test.cjs
